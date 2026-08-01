@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-compose-demo-key}
+      DJANGO_ALLOWED_HOSTS: "*"
+      CACHE_TTL_SECONDS: "300"
+    ports:
+      # Host port is overridable for reviewers who already have 8000 in use.
+      - "${BACKEND_PORT:-8000}:8000"
+    healthcheck:
+      # Hits the endpoint that actually queries the dataset, so "healthy" means "can serve data".
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health/').status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
