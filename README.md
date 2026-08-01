@@ -6,6 +6,26 @@ SQL, and a React dashboard that reads it. Built for the full-stack assessment.
 **Quick start:** unzip the project, then either `docker compose up --build` or run the backend and
 frontend locally — full prerequisites and steps are in [§5 How to Run](#5-how-to-run).
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="Dashboard overview — KPIs, sales over time, top brands and products" width="900" />
+</p>
+
+<p align="center"><em>Overview: filters, KPI cards, sales over time, top brands, and paginated top products.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/filtered.png" alt="Filtered dashboard for Junaid Jamshed, Oct 2025–Mar 2026" width="900" />
+</p>
+
+<p align="center"><em>Brand drill-down with a date range — every panel updates together.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/product-insights.png" alt="Product insights drawer with frequently bought together" width="900" />
+</p>
+
+<p align="center"><em>Product insights: co-purchases with confidence and lift for a selected product.</em></p>
+
 ---
 
 ## 1. Problem Understanding
